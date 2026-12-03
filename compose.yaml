@@ -1,0 +1,18 @@
+
+services:
+  sensor-server:
+    image: python:3.10-slim
+    command: python -m http.server 8000 --directory /app/data
+    ports:
+      - "127.0.0.1:9091:8000"
+    volumes:
+      - ./data:/app/data:ro
+
+  sensor-analyzer:
+    image: python:3.10-slim
+    working_dir: /app
+    command: python analyzer.py
+    volumes:
+      - ./analyzer.py:/app/analyzer.py:ro
+    depends_on:
+      - sensor-server
