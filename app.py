@@ -1,3 +1,11 @@
+
+def classify_temperature(temperature):
+    if temperature >= 80:
+        return "WARNING"
+    else:
+        return "NORMAL"
+
+
 def main():
     print("Welcome to AI Predictive Maintenance")
     print("System Status: Running")
@@ -8,7 +16,9 @@ def main():
     print("Machine ID:", machine_id)
     print("Temperature:", temperature, "C")
 
-    if temperature >= 80:
+    status = classify_temperature(temperature)
+
+    if status == "WARNING":
         print("WARNING: High temperature detected")
     else:
         print("Machine Status: Normal")
