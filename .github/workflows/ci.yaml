@@ -39,3 +39,22 @@ jobs:
 
       - name: Run AI application
         run: python app.py
+
+  build-docker:
+    needs: test-app
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      - name: Check Docker version
+        run: docker version
+
+      - name: Build Docker image
+        run: docker build -t ai-predictive-maintenance:ci .
+
+      - name: Verify Docker image
+        run: docker image inspect ai-predictive-maintenance:ci
+      - name: Run Docker container
+        run: docker run --rm ai-predictive-maintenance:ci
